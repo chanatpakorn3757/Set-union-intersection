@@ -234,6 +234,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
   font-size: 0.78rem;
   margin-bottom: 10px;
 }
@@ -317,6 +319,13 @@ body {
   margin-bottom: 10px;
 }
 
+.guide-intro {
+  font-size: 0.88rem;
+  color: var(--text-body);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
 .preset-bar {
   display: flex;
   flex-wrap: wrap;
@@ -365,6 +374,126 @@ body {
   font-size: 0.84rem;
   line-height: 1.65;
   color: var(--text-body);
+}
+
+/* WORKED WORD PROBLEMS (MODE 2) */
+.examples-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+  gap: 14px;
+}
+
+.example-card {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ex-badge {
+  display: inline-block;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: bold;
+  padding: 2px 9px;
+  border-radius: 6px;
+}
+
+.ex-problem-text {
+  font-size: 0.92rem;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--text-primary);
+}
+
+.ex-visual-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.ex-svg-box {
+  flex: 0 0 230px;
+  display: flex;
+  justify-content: center;
+}
+
+.ex-zone-list {
+  flex: 1;
+  min-width: 190px;
+  font-size: 0.8rem;
+  line-height: 1.6;
+  color: var(--text-body);
+}
+
+.ex-solution-box {
+  background: var(--bg-card);
+  border-left: 3px solid var(--good);
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-size: 0.84rem;
+  line-height: 1.65;
+  color: var(--text-body);
+}
+
+.ex-solution-box ol {
+  padding-left: 18px;
+  margin-top: 4px;
+}
+
+.ex-solution-box li {
+  margin-bottom: 5px;
+}
+
+.ex-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+/* VENN TYPES GRID (MODE 3) */
+.venn-types-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.venn-type-card {
+  background: var(--bg-inset);
+  border: 1px solid var(--border-subtle);
+  border-radius: 12px;
+  padding: 13px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.venn-type-card h4 {
+  color: var(--accent);
+  font-size: 0.92rem;
+}
+
+.venn-type-card p {
+  font-size: 0.8rem;
+  color: var(--text-body);
+  line-height: 1.55;
+}
+
+.sub-sec-title {
+  font-size: 1.05rem;
+  color: var(--accent);
+  margin-bottom: 10px;
 }
 
 /* RULES GRID */
@@ -508,5 +637,8 @@ body {
   }
   .op-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+  .examples-grid {
+    grid-template-columns: 1fr;
   }
 }
