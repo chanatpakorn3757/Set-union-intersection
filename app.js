@@ -54,25 +54,24 @@ document.addEventListener('DOMContentLoaded', () => {
     return arr.length === 0 ? '∅ (เซตว่าง)' : `{ ${arr.join(', ')} }`;
   }
 
-  // วิเคราะห์รูปแบบความสัมพันธ์ของเซต A และ B
   function detectVennRelation(A, B) {
     const onlyA = A.filter(x => !B.includes(x));
     const bothAB = A.filter(x => B.includes(x));
     const onlyB = B.filter(x => !A.includes(x));
 
     if (A.length > 0 && B.length > 0 && onlyA.length === 0 && onlyB.length === 0) {
-      return 'equal'; // A = B
+      return 'equal';
     }
     if (B.length > 0 && onlyB.length === 0 && onlyA.length > 0) {
-      return 'b_subset_a'; // B ⊂ A
+      return 'b_subset_a';
     }
     if (A.length > 0 && onlyA.length === 0 && onlyB.length > 0) {
-      return 'a_subset_b'; // A ⊂ B
+      return 'a_subset_b';
     }
     if (bothAB.length === 0) {
-      return 'disjoint'; // A ∩ B = ∅
+      return 'disjoint';
     }
-    return 'overlap'; // เกี่ยวซ้อนกันบางส่วน
+    return 'overlap';
   }
 
   // ==========================================
@@ -169,7 +168,6 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.lineWidth = 2;
     ctx.stroke();
 
-    // กำหนดพิกัดและรัศมีของวงกลม A และ B ตามความสัมพันธ์
     let cxA = 255, cyA = 188, rA = 110;
     let cxB = 385, cyB = 188, rB = 110;
 
@@ -187,7 +185,6 @@ document.addEventListener('DOMContentLoaded', () => {
       cxB = 320; rB = 112;
     }
 
-    // ระบายสีพื้นที่ตามตัวดำเนินการ
     ctx.save();
     if (currentOp === 'union') {
       ctx.fillStyle = shadeColor;
@@ -236,7 +233,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     ctx.restore();
 
-    // วาดเส้นขอบวงกลม A และ B
     ctx.lineWidth = 2.5;
     ctx.strokeStyle = '#38bdf8';
     ctx.beginPath();
@@ -250,7 +246,6 @@ document.addEventListener('DOMContentLoaded', () => {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // ป้ายชื่อ U, A, B
     ctx.font = 'bold 16px sans-serif';
     ctx.textAlign = 'left';
     ctx.fillStyle = isLight ? '#0f172a' : '#f8fafc';
@@ -279,7 +274,6 @@ document.addEventListener('DOMContentLoaded', () => {
       ctx.fillText('เซต B', cxB + 4, cyB - rB - 10);
     }
 
-    // วางตำแหน่งตัวเลขสมาชิกแต่ละโซนให้เหมาะกับรูปทรงแผนภาพ
     const textColor = isLight ? '#0f172a' : '#f8fafc';
     if (relation === 'disjoint') {
       drawZoneElements(onlyA, cxA, cyA, textColor);
@@ -447,7 +441,7 @@ document.addEventListener('DOMContentLoaded', () => {
   ];
 
   const examplesContainer = document.getElementById('examplesContainer');
-  wordProblems.forEach((ex, idx) => {
+  wordProblems.forEach((ex) => {
     const card = document.createElement('div');
     card.className = 'example-card';
 
