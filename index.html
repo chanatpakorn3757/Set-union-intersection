@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>SEIKO // MATH — Set, Union &amp; Intersection Lab</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23040811'/%3E%3Ccircle cx='39' cy='50' r='24' fill='rgba(56,189,248,0.35)' stroke='%2338bdf8' stroke-width='4'/%3E%3Ccircle cx='61' cy='50' r='24' fill='rgba(244,114,182,0.35)' stroke='%23f472b6' stroke-width='4'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="style.css?v=1">
+  <link rel="stylesheet" href="style.css?v=2">
 </head>
 <body>
 
@@ -27,11 +27,12 @@
   </header>
 
   <main class="view-container">
-    <!-- MODE TABS -->
+    <!-- MODE TABS (เพิ่มแท็บที่ 2 ตัวอย่างโจทย์ปัญหาพร้อมอธิบาย) -->
     <div class="mode-tabs">
       <button class="m-tab active" data-mode="lab">1. ห้องทดลองแผนภาพเวนน์ (Venn Lab)</button>
-      <button class="m-tab" data-mode="rules">2. สรุปนิยาม &amp; สูตรการคำนวณเซต</button>
-      <button class="m-tab" data-mode="quiz">3. แบบฝึกหัดและโจทย์ปัญหาเซต</button>
+      <button class="m-tab" data-mode="examples">2. ตัวอย่างโจทย์ปัญหา &amp; วิธีทำทีละขั้น</button>
+      <button class="m-tab" data-mode="rules">3. รูปแบบแผนภาพเวนน์ &amp; สูตรสำคัญ</button>
+      <button class="m-tab" data-mode="quiz">4. แบบฝึกหัดทดสอบความเข้าใจ</button>
     </div>
 
     <!-- ============================================================
@@ -42,7 +43,7 @@
         <!-- LEFT: VENN DIAGRAM CANVAS -->
         <div class="canvas-panel">
           <div class="canvas-top-bar">
-            <span class="apparatus-tag">แผนภาพเวนน์-ออยเลอร์ (Venn Diagram)</span>
+            <span class="apparatus-tag" id="vennShapeTag">รูปแบบแผนภาพ: เซตที่มีส่วนร่วมบางส่วน</span>
             <span class="status-badge" id="opBadge">A ∪ B (ยูเนียน)</span>
           </div>
 
@@ -58,7 +59,7 @@
 
           <!-- VENN CANVAS -->
           <div class="canvas-frame">
-            <canvas id="vennCanvas" width="640" height="360"></canvas>
+            <canvas id="vennCanvas" width="640" height="365"></canvas>
           </div>
 
           <!-- RESULT READOUT -->
@@ -68,13 +69,14 @@
         <!-- RIGHT: SET INPUT & FORMULA INSPECTOR -->
         <div class="inspector-panel">
           <div class="info-card">
-            <div class="card-kicker">SET ELEMENT EDITOR</div>
-            <h2>กำหนดสมาชิกของเซต</h2>
+            <div class="card-kicker">VENN DIAGRAM PRESETS &amp; EDITOR</div>
+            <h2>เลือกรูปแบบแผนภาพ / กำหนดสมาชิก</h2>
 
             <div class="preset-bar">
-              <button class="btn" id="presetOverlapBtn">ชุดปกติ (มีส่วนซ้ำ)</button>
-              <button class="btn" id="presetDisjointBtn">เซตไม่มีส่วนร่วม</button>
-              <button class="btn" id="presetSubsetBtn">B เป็นสับเซตของ A</button>
+              <button class="btn" id="presetOverlapBtn">1. มีส่วนซ้ำ (Overlap)</button>
+              <button class="btn" id="presetDisjointBtn">2. แยกกัน (Disjoint)</button>
+              <button class="btn" id="presetSubsetBtn">3. สับเซต (B ⊂ A)</button>
+              <button class="btn" id="presetEqualBtn">4. เซตเท่ากัน (A = B)</button>
               <button class="btn primary-action" id="randomSetBtn">🎲 สุ่มตัวเลข</button>
             </div>
 
@@ -103,36 +105,54 @@
     </section>
 
     <!-- ============================================================
-         MODE 2: SET DEFINITIONS & FORMULAS
+         MODE 2: WORKED WORD PROBLEMS WITH STEP-BY-STEP EXPLANATION
+         ============================================================ -->
+    <section class="mode-section hidden" id="mode-examples">
+      <div class="info-card">
+        <div class="card-kicker">STEP-BY-STEP PROBLEM SOLVING</div>
+        <h2>ตัวอย่างโจทย์ปัญหาเรื่องเซต พร้อมแผนภาพและวิธีทำละเอียด</h2>
+        <p class="guide-intro">
+          หลักการแก้โจทย์ปัญหาเรื่องเซตให้แม่นยำคือ <strong>"เติมตัวเลขลงในส่วนที่ซ้ำกันที่สุดก่อนเสมอ"</strong> (เช่น $A \cap B$ หรือ $A \cap B \cap C$) แล้วจึงนำจำนวนทั้งหมดของแต่ละวงมาลบออกเพื่อหาจำนวนสมาชิกเฉพาะส่วนที่เหลือ
+        </p>
+
+        <div class="examples-grid" id="examplesContainer"></div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MODE 3: VENN DIAGRAM PATTERNS & FORMULAS
          ============================================================ -->
     <section class="mode-section hidden" id="mode-rules">
       <div class="info-card">
-        <div class="card-kicker">MATHEMATICS • SET OPERATIONS &amp; LAWS</div>
-        <h2>สรุปการดำเนินการของเซตและสูตรสำคัญ</h2>
+        <div class="card-kicker">MATHEMATICS • VENN DIAGRAM PATTERNS &amp; LAWS</div>
+        <h2>รูปแบบแผนภาพเวนน์-ออยเลอร์ทั้ง 4 ลักษณะ และสูตรคำนวณ</h2>
 
+        <div class="venn-types-grid" id="vennTypesGrid"></div>
+
+        <h3 class="sub-sec-title">สรุปนิยามการดำเนินการของเซต</h3>
         <div class="rules-grid">
           <div class="rule-box">
             <h3>1. ยูเนียน (Union : A ∪ B)</h3>
             <p class="math-def">A ∪ B = { x | x ∈ A หรือ x ∈ B }</p>
-            <p>คือเซตที่ประกอบด้วยสมาชิกทั้งหมดของเซต A <strong>หรือ</strong> เซต B (นำสมาชิกมารวมกันทั้งหมด โดยตัวที่ซ้ำกันเขียนเพียงครั้งเดียว)</p>
+            <p>นำสมาชิกของเซต A และเซต B มารวมกันทั้งหมด โดยสมาชิกที่ซ้ำกันให้เขียนเพียงตัวเดียว</p>
           </div>
 
           <div class="rule-box">
             <h3>2. อินเตอร์เซกชัน (Intersection : A ∩ B)</h3>
             <p class="math-def">A ∩ B = { x | x ∈ A และ x ∈ B }</p>
-            <p>คือเซตที่ประกอบด้วยสมาชิกที่อยู่<strong>ทั้งในเซต A และเซต B</strong> (เฉพาะส่วนที่ซ้ำกันของทั้งสองเซต หากไม่มีส่วนซ้ำจะได้เซตว่าง ∅)</p>
+            <p>เลือกเฉพาะสมาชิกที่อยู่ร่วมกันทั้งในเซต A และเซต B (หากไม่มีส่วนซ้ำจะได้เซตว่าง ∅)</p>
           </div>
 
           <div class="rule-box">
             <h3>3. ผลต่างระหว่างเซต (Difference : A - B)</h3>
             <p class="math-def">A - B = { x | x ∈ A และ x ∉ B }</p>
-            <p>คือเซตที่ประกอบด้วยสมาชิกที่อยู่ในเซต A <strong>แต่ไม่อยู่ในเซต B</strong> (ตัดส่วนที่ซ้ำกับ B ออกไป)</p>
+            <p>สมาชิกที่อยู่ในเซต A เพียงอย่างเดียว โดยตัดส่วนที่ซ้ำกับเซต B ออกไป</p>
           </div>
 
           <div class="rule-box">
             <h3>4. คอมพลีเมนต์ (Complement : A')</h3>
             <p class="math-def">A' = { x | x ∈ U และ x ∉ A }</p>
-            <p>คือเซตที่ประกอบด้วยสมาชิกในเอกภพสัมพัทธ์ U ทั้งหมด <strong>ที่ไม่อยู่ในเซต A</strong> (พื้นที่ด้านนอกวงกลม A)</p>
+            <p>สมาชิกทั้งหมดในเอกภพสัมพัทธ์ U ที่อยู่ภายนอกเซต A</p>
           </div>
         </div>
 
@@ -140,9 +160,9 @@
           <h3>สูตรการหาจำนวนสมาชิกของเซตจำกัด (Cardinality Formulas)</h3>
           <ul>
             <li><strong>กรณี 2 เซต:</strong> n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</li>
+            <li><strong>กรณี 3 เซต:</strong> n(A ∪ B ∪ C) = n(A) + n(B) + n(C) − n(A ∩ B) − n(A ∩ C) − n(B ∩ C) + n(A ∩ B ∩ C)</li>
             <li><strong>กรณีเซตไม่มีส่วนร่วม (A ∩ B = ∅):</strong> n(A ∪ B) = n(A) + n(B)</li>
             <li><strong>จำนวนสมาชิกผลต่าง:</strong> n(A − B) = n(A) − n(A ∩ B)</li>
-            <li><strong>จำนวนสมาชิกคอมพลีเมนต์:</strong> n(A') = n(U) − n(A)</li>
             <li><strong>กฎของเดอมอร์แกน (De Morgan's Laws):</strong> (A ∪ B)' = A' ∩ B' &nbsp;และ&nbsp; (A ∩ B)' = A' ∪ B'</li>
           </ul>
         </div>
@@ -150,7 +170,7 @@
     </section>
 
     <!-- ============================================================
-         MODE 3: INTERACTIVE QUIZ
+         MODE 4: INTERACTIVE QUIZ
          ============================================================ -->
     <section class="mode-section hidden" id="mode-quiz">
       <div class="info-card">
@@ -167,6 +187,6 @@
     </section>
   </main>
 
-  <script src="app.js?v=1"></script>
+  <script src="app.js?v=2"></script>
 </body>
 </html>
