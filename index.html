@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="abyssal">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>SEIKO // MATH — Set, Union &amp; Intersection Lab</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%23040811'/%3E%3Ccircle cx='39' cy='50' r='24' fill='rgba(56,189,248,0.35)' stroke='%2338bdf8' stroke-width='4'/%3E%3Ccircle cx='61' cy='50' r='24' fill='rgba(244,114,182,0.35)' stroke='%23f472b6' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css?v=1">
+</head>
+<body>
+
+  <!-- GLOBAL HEADER -->
+  <header class="global-header">
+    <div class="brand-group">
+      <a class="btn" href="https://chanatpakorn3757.github.io/SeikoKam/" title="กลับหน้าหลัก SEIKO">◀ SEIKO</a>
+      <div class="brand">
+        <h1>SEIKO // MATH <span class="topic-pill">SET THEORY • UNION &amp; INTERSECTION</span></h1>
+      </div>
+    </div>
+
+    <div class="global-controls">
+      <button class="btn" id="themeBtn" title="เปลี่ยนธีมสี">
+        <span class="theme-swatch"></span>
+        <span id="themeLabel">ABYSSAL</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="view-container">
+    <!-- MODE TABS -->
+    <div class="mode-tabs">
+      <button class="m-tab active" data-mode="lab">1. ห้องทดลองแผนภาพเวนน์ (Venn Lab)</button>
+      <button class="m-tab" data-mode="rules">2. สรุปนิยาม &amp; สูตรการคำนวณเซต</button>
+      <button class="m-tab" data-mode="quiz">3. แบบฝึกหัดและโจทย์ปัญหาเซต</button>
+    </div>
+
+    <!-- ============================================================
+         MODE 1: INTERACTIVE VENN DIAGRAM & SET BUILDER
+         ============================================================ -->
+    <section class="mode-section" id="mode-lab">
+      <div class="lab-layout">
+        <!-- LEFT: VENN DIAGRAM CANVAS -->
+        <div class="canvas-panel">
+          <div class="canvas-top-bar">
+            <span class="apparatus-tag">แผนภาพเวนน์-ออยเลอร์ (Venn Diagram)</span>
+            <span class="status-badge" id="opBadge">A ∪ B (ยูเนียน)</span>
+          </div>
+
+          <!-- OPERATION BUTTONS -->
+          <div class="op-grid" id="opSelector">
+            <button class="op-btn active" data-op="union">A ∪ B (ยูเนียน)</button>
+            <button class="op-btn" data-op="intersect">A ∩ B (อินเตอร์เซกชัน)</button>
+            <button class="op-btn" data-op="diff_ab">A - B (ผลต่าง A ลบ B)</button>
+            <button class="op-btn" data-op="diff_ba">B - A (ผลต่าง B ลบ A)</button>
+            <button class="op-btn" data-op="comp_a">A' (คอมพลีเมนต์ A)</button>
+            <button class="op-btn" data-op="comp_b">B' (คอมพลีเมนต์ B)</button>
+          </div>
+
+          <!-- VENN CANVAS -->
+          <div class="canvas-frame">
+            <canvas id="vennCanvas" width="640" height="360"></canvas>
+          </div>
+
+          <!-- RESULT READOUT -->
+          <div class="result-banner" id="resultBanner"></div>
+        </div>
+
+        <!-- RIGHT: SET INPUT & FORMULA INSPECTOR -->
+        <div class="inspector-panel">
+          <div class="info-card">
+            <div class="card-kicker">SET ELEMENT EDITOR</div>
+            <h2>กำหนดสมาชิกของเซต</h2>
+
+            <div class="preset-bar">
+              <button class="btn" id="presetOverlapBtn">ชุดปกติ (มีส่วนซ้ำ)</button>
+              <button class="btn" id="presetDisjointBtn">เซตไม่มีส่วนร่วม</button>
+              <button class="btn" id="presetSubsetBtn">B เป็นสับเซตของ A</button>
+              <button class="btn primary-action" id="randomSetBtn">🎲 สุ่มตัวเลข</button>
+            </div>
+
+            <div class="input-group">
+              <label for="inputU">เอกภพสัมพัทธ์ <strong>U</strong> (คั่นด้วยลูกน้ำ ,)</label>
+              <input type="text" id="inputU" value="1, 2, 3, 4, 5, 6, 7, 8, 9, 10">
+            </div>
+
+            <div class="input-group">
+              <label for="inputA">สมาชิกเซต <strong>A</strong></label>
+              <input type="text" id="inputA" value="1, 2, 3, 4, 5">
+            </div>
+
+            <div class="input-group">
+              <label for="inputB">สมาชิกเซต <strong>B</strong></label>
+              <input type="text" id="inputB" value="4, 5, 6, 7, 8">
+            </div>
+
+            <div class="warning-box hidden" id="setWarningBox"></div>
+
+            <!-- CARDINALITY FORMULA BREAKDOWN -->
+            <div class="formula-card" id="cardinalityBox"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MODE 2: SET DEFINITIONS & FORMULAS
+         ============================================================ -->
+    <section class="mode-section hidden" id="mode-rules">
+      <div class="info-card">
+        <div class="card-kicker">MATHEMATICS • SET OPERATIONS &amp; LAWS</div>
+        <h2>สรุปการดำเนินการของเซตและสูตรสำคัญ</h2>
+
+        <div class="rules-grid">
+          <div class="rule-box">
+            <h3>1. ยูเนียน (Union : A ∪ B)</h3>
+            <p class="math-def">A ∪ B = { x | x ∈ A หรือ x ∈ B }</p>
+            <p>คือเซตที่ประกอบด้วยสมาชิกทั้งหมดของเซต A <strong>หรือ</strong> เซต B (นำสมาชิกมารวมกันทั้งหมด โดยตัวที่ซ้ำกันเขียนเพียงครั้งเดียว)</p>
+          </div>
+
+          <div class="rule-box">
+            <h3>2. อินเตอร์เซกชัน (Intersection : A ∩ B)</h3>
+            <p class="math-def">A ∩ B = { x | x ∈ A และ x ∈ B }</p>
+            <p>คือเซตที่ประกอบด้วยสมาชิกที่อยู่<strong>ทั้งในเซต A และเซต B</strong> (เฉพาะส่วนที่ซ้ำกันของทั้งสองเซต หากไม่มีส่วนซ้ำจะได้เซตว่าง ∅)</p>
+          </div>
+
+          <div class="rule-box">
+            <h3>3. ผลต่างระหว่างเซต (Difference : A - B)</h3>
+            <p class="math-def">A - B = { x | x ∈ A และ x ∉ B }</p>
+            <p>คือเซตที่ประกอบด้วยสมาชิกที่อยู่ในเซต A <strong>แต่ไม่อยู่ในเซต B</strong> (ตัดส่วนที่ซ้ำกับ B ออกไป)</p>
+          </div>
+
+          <div class="rule-box">
+            <h3>4. คอมพลีเมนต์ (Complement : A')</h3>
+            <p class="math-def">A' = { x | x ∈ U และ x ∉ A }</p>
+            <p>คือเซตที่ประกอบด้วยสมาชิกในเอกภพสัมพัทธ์ U ทั้งหมด <strong>ที่ไม่อยู่ในเซต A</strong> (พื้นที่ด้านนอกวงกลม A)</p>
+          </div>
+        </div>
+
+        <div class="formula-summary-box">
+          <h3>สูตรการหาจำนวนสมาชิกของเซตจำกัด (Cardinality Formulas)</h3>
+          <ul>
+            <li><strong>กรณี 2 เซต:</strong> n(A ∪ B) = n(A) + n(B) − n(A ∩ B)</li>
+            <li><strong>กรณีเซตไม่มีส่วนร่วม (A ∩ B = ∅):</strong> n(A ∪ B) = n(A) + n(B)</li>
+            <li><strong>จำนวนสมาชิกผลต่าง:</strong> n(A − B) = n(A) − n(A ∩ B)</li>
+            <li><strong>จำนวนสมาชิกคอมพลีเมนต์:</strong> n(A') = n(U) − n(A)</li>
+            <li><strong>กฎของเดอมอร์แกน (De Morgan's Laws):</strong> (A ∪ B)' = A' ∩ B' &nbsp;และ&nbsp; (A ∩ B)' = A' ∪ B'</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================
+         MODE 3: INTERACTIVE QUIZ
+         ============================================================ -->
+    <section class="mode-section hidden" id="mode-quiz">
+      <div class="info-card">
+        <div class="quiz-top">
+          <div>
+            <div class="card-kicker">PRACTICE &amp; PROBLEM SOLVING</div>
+            <h2>แบบฝึกหัดเรื่องเซต ยูเนียน อินเตอร์เซกชัน และโจทย์ปัญหา</h2>
+          </div>
+          <div class="score-pill" id="quizScoreBadge">คะแนน: 0 / 6</div>
+        </div>
+
+        <div id="quizContainer" class="quiz-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="app.js?v=1"></script>
+</body>
+</html>
